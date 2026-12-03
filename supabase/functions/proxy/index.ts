@@ -126,7 +126,13 @@ Deno.serve(async (req: Request) => {
 
   const reqUrl = new URL(req.url);
   const raw = reqUrl.searchParams.get("url") ?? req.headers.get("x-target-url");
-  if (!raw) return fail(400, "Missing ?url= parameter");
+  if (!raw) {
+    return fail(
+      400,
+      "Missing ?url= parameter. Usage: " + reqUrl.origin + reqUrl.pathname +
+        "?url=" + encodeURIComponent("https://api.github.com"),
+    );
+  }
 
   let target: URL;
   try {
