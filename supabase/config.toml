@@ -1,4 +1,4 @@
-project_id = "YOUR_PROJECT_REF"
+project_id = "kkkoazebxcohdweelijm"
 
 [functions.proxy]
 verify_jwt = false
